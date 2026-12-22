@@ -119,6 +119,12 @@ async function main() {
     return;
   }
 
+  const payload = await fetch('pldmgr.elf');
+  if (!payload.ok) throw new Error(`HTTP ${payload.status}: pldmgr.elf`);
+  logger.info('Sending pldmgr.elf...');
+  send_network('127.0.0.1', 9021, SOCK_STREAM, await payload.arrayBuffer());
+  logger.info('pldmgr.elf sent');
+
   show_success();
   logger.info(`pid = ${result.verdict}`);
 }
