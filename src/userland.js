@@ -360,8 +360,8 @@ function send_network(ip_address, port, sock_type, buffer) {
   const mark = arena_mark();
   try {
     const sockaddr = make_sockaddr();
-    const data = malloc(type === SOCK_STREAM ? Math.min(bytes.length || 1, 0x4000) : bytes.length || 1);
-    if (type === SOCK_DGRAM) write_buffer(data, bytes);
+    const data = malloc(bytes.length || 1);
+    write_buffer(data, bytes);
 
     const fd = native_syscall(SYSCALL.socket, [AF_INET, type, 0]);
     if (fd < 0n) throw new Error('socket failed: ' + to_hex(fd));
@@ -377,10 +377,8 @@ function send_network(ip_address, port, sock_type, buffer) {
 
         let offset = 0;
         while (offset < bytes.length) {
-          const chunk = bytes.subarray(offset, offset + 0x4000);
-          write_buffer(data, chunk);
-          const written = native_syscall(SYSCALL.write, [fd, data, chunk.length]);
-          if (written <= 0n || written > BigInt(chunk.length)) throw new Error('write failed: ' + to_hex(written));
+          const written = native_syscall(SYSCALL.write, [fd, data + offset, bytes.length - offset]);
+          if (written <= 0n) throw new Error('write failed: ' + to_hex(written));
           offset += Number(written);
         }
       } else {
