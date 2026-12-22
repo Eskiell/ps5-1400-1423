@@ -121,7 +121,6 @@ async function main() {
 
   show_success();
   logger.info(`pid = ${result.verdict}`);
-  await load_script('src/send-pldmgr.js');
 }
 //#endregion
 
