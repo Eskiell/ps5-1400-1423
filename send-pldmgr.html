@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starting Payload Manager</title>
+    <style>
+      html { background: #131416; color: #c1c2c5; font: 16px Arial, sans-serif; }
+      body { max-width: 640px; margin: 20vh auto; padding: 24px; }
+      a { color: #a6c8ff; }
+    </style>
+  </head>
+  <body>
+    <h1>Starting Payload Manager</h1>
+    <p>Sending Payload Manager to your PS5…</p>
+    <p><a id="launch" href="#">Start native sender</a></p>
+    <script>
+      (function () {
+        const sender = new URL('pldmgr-sender.elf', window.location.href);
+        sender.search = '?v=' + Date.now();
+        const destination = 'http://127.0.0.1:9021/?uri=' + sender.href;
+        document.getElementById('launch').href = destination;
+        window.addEventListener('load', () => {
+          window.setTimeout(() => window.location.replace(destination), 1000);
+        }, { once: true });
+      })();
+    </script>
+  </body>
+</html>
