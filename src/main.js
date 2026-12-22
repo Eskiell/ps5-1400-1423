@@ -121,7 +121,7 @@ async function main() {
 
   show_success();
   logger.info(`pid = ${result.verdict}`);
-  window.location.replace('http://127.0.0.1:9021/?uri=' + new URL('pldmgr.elf', window.location.href).href);
+  await load_script('src/send-pldmgr.js');
 }
 //#endregion
 
