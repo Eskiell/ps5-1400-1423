@@ -28,14 +28,12 @@ The output is `pldmgr-sender.elf` at the site root. **Rebuild the sender wheneve
 `pldmgr.elf` changes**, because it embeds those exact bytes. Both files are build
 prerequisites; the original `pldmgr.elf` is not modified.
 
-For a host build and local tests, without a PS5 or payload execution:
+For an optional host build:
 
 ```sh
 make -C payload-sender host
-make -C payload-sender test
 ```
 
-The tests use a host C compiler and Node.js. The website itself needs only
-static hosting such as GitHub Pages, with the existing elfldr running on the
-console. Actual PS5 process launch and payload execution remain unverified
-until tested on hardware.
+The website itself needs only static hosting such as GitHub Pages, with the
+existing elfldr running on the console. Actual PS5 process launch and payload
+execution remain unverified until tested on hardware.

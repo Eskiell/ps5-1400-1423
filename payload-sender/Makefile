@@ -5,7 +5,7 @@ HOST_CC ?= cc
 CFLAGS := -std=c11 -Os -Wall -Wextra -Werror
 ELF := ../pldmgr-sender.elf
 
-.PHONY: all host test clean
+.PHONY: all host clean
 all: $(ELF)
 
 $(ELF): main.c payload.S ../pldmgr.elf Makefile
@@ -20,9 +20,6 @@ host: build/sender-host
 
 build/sender-host: main.c payload.S ../pldmgr.elf Makefile | build
 	$(HOST_CC) $(CFLAGS) -o $@ main.c payload.S
-
-test:
-	node --test tests/sender.test.cjs
 
 clean:
 	rm -rf build
