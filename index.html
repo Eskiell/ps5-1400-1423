@@ -16,11 +16,6 @@
         flex-direction: column;
         background-color: #131416;
       }
-      #start {
-        align-self: center;
-        margin: 12px;
-        padding: 10px 16px;
-      }
       #console {
         width: 100%;
         flex: 1;
@@ -38,17 +33,13 @@
     <title>wobkot</title>
   </head>
   <body>
-    <button id="start" type="button">Start Jailbreak</button>
     <pre id="console"></pre>
     <script>
       (function () {
-        document.getElementById('start').addEventListener('click', (event) => {
-          event.currentTarget.disabled = true;
-          const script = document.createElement('script');
-          script.src = 'src/main.js?v=' + Date.now();
-          script.async = false;
-          document.body.appendChild(script);
-        }, { once: true });
+        const script = document.createElement('script');
+        script.src = 'src/main.js?v=' + Date.now();
+        script.async = false;
+        document.body.appendChild(script);
       })();
     </script>
   </body>
