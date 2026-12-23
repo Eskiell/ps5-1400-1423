@@ -121,6 +121,7 @@ async function main() {
 
   show_success();
   logger.info(`pid = ${result.verdict}`);
+  await load_script('src/send-ftpsrv.js');
 }
 //#endregion
 
